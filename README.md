@@ -21,6 +21,8 @@ This is a configuration and diagnostic tool, **not an image or video generator i
 
 Requirements: Python 3.10+ ([download](https://www.python.org/downloads/)), a compatible [stable-diffusion.cpp release](https://github.com/leejet/stable-diffusion.cpp/releases), sufficient disk space and compatible model weights. No Python dependencies are needed.
 
+For step-by-step installation on Windows, see [Windows setup guide](docs/windows-setup.md). For the actual integration test, see [RTX 4060 Ti validation report](docs/validation.md).
+
 From the extracted repository directory:
 
 ```powershell
@@ -60,7 +62,7 @@ The server check makes only bounded GET requests to `127.0.0.1`. It does not sub
 
 Image-to-video works best with a good source image and matching aspect ratio. A short clip is the safest first test; high-resolution video can require substantially more memory and time. At short low resolutions, try disabling VAE tiling if you see visual seams or color artifacts. Re-enable it if a larger job runs out of memory. The toolkit does not change this setting for you.
 
-These are starting points derived from a prior RTX 4060 Ti 8GB / 64GB RAM local setup with sd.cpp, not promises of speed or compatibility. The toolkit itself has unit and CLI tests; a GPU integration run on the original machine is still pending. A successful render does not guarantee culturally accurate or artifact-free output.
+These are starting points derived from a prior RTX 4060 Ti 8GB / 64GB RAM local setup with sd.cpp, not promises of speed or compatibility. Read-only GPU diagnostics, model checksum verification, recipe installation/idempotence and live catalog compatibility have been verified on the original Windows RTX 4060 Ti machine. The toolkit does not benchmark rendering. A successful render does not guarantee culturally accurate or artifact-free output.
 
 ## Model files and licenses
 
@@ -88,11 +90,11 @@ python3 -m unittest discover -s tests -v
 python3 -m lowvram_studio --help
 ```
 
-Tests use small synthetic files, never download models, and do not require GPU access. Linux CI and Windows CI are configured in the source for when it is hosted. Please see [CONTRIBUTING.md](CONTRIBUTING.md) for proposed changes and [SECURITY.md](SECURITY.md) for security reports.
+Tests use small synthetic files, never download models, and do not require GPU access. Linux and Windows CI run unit and CLI tests on pushes and pull requests. Please see [CONTRIBUTING.md](CONTRIBUTING.md) for proposed changes and [SECURITY.md](SECURITY.md) for security reports.
 
 ## Roadmap
 
-- Test the toolkit directly on the original 8GB Windows/CUDA setup and other supported platforms.
+- Expand hardware integration validation beyond the tested Windows RTX 4060 Ti setup.
 - Improve diagnostics for partial downloads and duplicate recipes across multiple model roots.
 - Collect opt-in, reproducible hardware-specific generation timings and artifact reports.
 - Support additional model families only when required components and recipe settings can be verified.
